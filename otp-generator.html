@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-indigo-200 via-blue-200 to-purple-200 flex items-center justify-center p-4"
+  >
+    <!-- Main container -->
+    <div class="w-full max-w-md">
+      <div
+        class="bg-white rounded-3xl shadow-2xl shadow-indigo-300/50 p-10 space-y-8 text-center"
+      >
+        <!-- Padlock icon -->
+        <div class="flex justify-center">
+          <div
+            class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center"
+          >
+            <svg
+              class="w-10 h-10 text-indigo-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="space-y-2">
+          <h1 class="text-3xl font-bold text-gray-800">OTP Generator</h1>
+          <p class="text-gray-500 text-sm">
+            Generate a secure 6-digit one-time password
+          </p>
+        </div>
+
+        <!-- OTP display -->
+        <div
+          class="bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-2xl py-6"
+        >
+          <div
+            id="display"
+            class="text-5xl font-mono font-bold text-indigo-600 tracking-widest"
+          >
+            ------
+          </div>
+        </div>
+
+        <button
+          onclick="showOTP()"
+          class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-lg font-bold py-5 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-indigo-300"
+        >
+          Generate OTP
+        </button>
+
+        <!-- Footer -->
+        <p class="text-xs text-gray-400">
+          Click the button to generate a new code
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+
+      function generatorOTP() {
+        return Math.floor(100000 + Math.random() * 900000);
+      }
+
+      function showOTP() {
+        let otp = generatorOTP();
+        display.innerHTML = otp;
+        console.log(otp);
+      }
+    </script>
+  </body>
+</html>
